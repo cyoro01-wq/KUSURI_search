@@ -1,0 +1,45 @@
+name: くすりん お問い合わせ
+description: アプリ「くすりん」とプライバシーポリシーに関するご質問・ご意見・不具合の報告
+title: "[お問い合わせ] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### ⚠️ 投稿した内容は、誰でも見られる状態で公開されます
+        次のことは書かないでください（画像に写り込んだものも含みます）。
+        - 氏名・住所・電話番号・メールアドレスなどの個人情報
+        - 服用中の薬、病名、お薬手帳の内容など、健康に関する情報
+
+        薬の飲み方や飲み合わせの相談にはお答えできません。医師・薬剤師にご相談ください。
+  - type: dropdown
+    id: category
+    attributes:
+      label: お問い合わせの種類
+      options:
+        - 不具合の報告
+        - 使い方の質問
+        - ご意見・ご要望
+        - 掲載情報の誤り
+        - プライバシーポリシーについて
+        - その他
+    validations:
+      required: true
+  - type: textarea
+    id: body
+    attributes:
+      label: 内容
+      description: 不具合の場合は、どの画面で何をしたときに起きたかを書いてください。
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: アプリとiOSのバージョン（任意）
+      placeholder: "例: くすりん 1.4.1 / iOS 26.0"
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 確認
+      options:
+        - label: 内容が公開されることを理解し、個人情報や健康に関する情報を書いていません
+          required: true
